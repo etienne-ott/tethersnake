@@ -23,9 +23,15 @@ var Snake = function() {
     this.vx = this.speed * 0.5
     this.vy = this.speed * 0.5
     this.radius = 10
+    this.length = 100
 }
 
-Snake.prototype.update = function(mouse, dt) {
+Snake.prototype.update = function(mouse, dt, collectibles) {
+    this.update_position(mouse, dt)
+    this.check_collectible_collision(collectibles)
+}
+
+Snake.prototype.update_position = function(mouse, dt) {
     // leap-frog kick-drift-kick form for symplectic integration
     // v_half = v_i + 0.5 * a_i * dt
     // x_i+1 = x_i + v_half * dt
@@ -63,8 +69,19 @@ Snake.prototype.update = function(mouse, dt) {
 
     // record last 100 positions
     this.positions.unshift([this.x, this.y])
-    if (this.positions.length > 100) {
+    if (this.positions.length > this.length) {
         this.positions.pop()
+    }
+}
+
+Snake.prototype.check_collectible_collision = function(collectibles) {
+    for(let i = 0; i < collectibles.active_collectibles.length; i += 1) {
+        const c = collectibles.active_collectibles[i]
+        const r = Math.sqrt((c[0] - this.x) * (c[0] - this.x) + (c[1] - this.y) * (c[1] - this.y))
+        if(r < collectibles.radius + this.radius) {
+            collectibles.handle_collection(i)
+            this.length += 10
+        }
     }
 }
 
@@ -135,12 +152,20 @@ var CollectiblesController = function(canvas) {
     this.create_collectibles(canvas)
 }
 
+CollectiblesController.prototype.update = function(canvas) {
+    this.create_collectibles(canvas) // safe to call in every update
+}
+
 CollectiblesController.prototype.create_collectibles = function(canvas) {
     while(this.active_collectibles.length < this.active_at_a_time) {
         const x = Math.min(0.9, Math.max(0.1, Math.random())) * canvas.width
         const y = Math.min(0.9, Math.max(0.1, Math.random())) * canvas.height
         this.active_collectibles.push([x, y])
     }
+}
+
+CollectiblesController.prototype.handle_collection = function(idx) {
+    this.active_collectibles.splice(idx, 1)
 }
 
 CollectiblesController.prototype.draw = function(ctx) {
@@ -177,7 +202,8 @@ SwingbyGameState.prototype.init = function() {
 
 SwingbyGameState.prototype.update = function(new_ts) {
     let dt = (new_ts - this.last_ts) * 0.001
-    this.snake.update(this.mouse, dt)
+    this.snake.update(this.mouse, dt, this.collectibles)
+    this.collectibles.update(this.canvas)
     this.last_ts = new_ts
     requestAnimationFrame((ts) => this.update(ts))
 }
