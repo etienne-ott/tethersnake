@@ -1,5 +1,45 @@
-#swingby-canvas {
+body {
+    width: 100%;
+    height: 100%;
+}
+
+.tsn-hidden {
+    visibility: hidden;
+}
+
+#tsn-game-container {
+    width: 512px;
+    height: 512px;
+    margin: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
     border: 1px solid black;
-    display: block;
-    margin: auto auto;
+}
+
+#tsn-swingby-canvas {
+    position: absolute;
+}
+
+#tsn-menu {
+    position: absolute;
+    text-align: center;
+    font-size: 2rem;
+    width: 100%;
+    height: 100%;
+}
+
+#tsn-menu ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tsn-menu li {
+    cursor: pointer;
+}
+
+#tsn-menu li:hover {
+    background: #00000034;
 }

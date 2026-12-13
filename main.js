@@ -181,7 +181,7 @@ CollectiblesController.prototype.draw = function(ctx) {
 }
 
 var SwingbyGameState = function() {
-    this.canvas = document.getElementById("swingby-canvas")
+    this.canvas = document.getElementById("tsn-canvas")
     this.ctx = this.canvas.getContext("2d")
     this.mouse = new Pointer(this.canvas)
     this.snake = new Snake()
@@ -196,8 +196,8 @@ SwingbyGameState.prototype.init = function() {
     }.bind(this))
 
     // start update and draw loops separately
-    swingby_gamestate.update(this.last_ts)
-    swingby_gamestate.draw()
+    this.update(this.last_ts)
+    this.draw()
 }
 
 SwingbyGameState.prototype.update = function(new_ts) {
@@ -219,5 +219,9 @@ SwingbyGameState.prototype.draw = function() {
     requestAnimationFrame(() => this.draw())
 }
 
-var swingby_gamestate = new SwingbyGameState()
-swingby_gamestate.init()
+document.getElementById("tsn-start-game").onclick = function(event) {
+    event.preventDefault()
+    document.getElementById("tsn-menu").classList.add("tsn-hidden")
+    var swingby_gamestate = new SwingbyGameState()
+    swingby_gamestate.init()
+}
