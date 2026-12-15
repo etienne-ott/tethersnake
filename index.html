@@ -7,6 +7,7 @@
 </head>
 <body>
   <div id="tsn-game-container">
+    <canvas id="tsn-canvas" width="512" height="512"></canvas>
     <div id="tsn-menu">
       <h1>Space Snake</h1>
       <ul>
@@ -17,7 +18,9 @@
         <li id="tsn-back" class="tsn-disabled">&blacktriangleleft; Back</li>
       </ul>
     </div>
-    <canvas id="tsn-canvas" width="512" height="512"></canvas>
+    <div id="tsn-hud" class="tsn-hidden">
+      <div id="tsn-timer"></div>
+    </div>
     <script type="text/javascript" src="main.js"></script>
   </div>
 </body>

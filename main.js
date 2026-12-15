@@ -188,6 +188,7 @@ var SwingbyGameState = function() {
     this.bounds = new BoundingArea(this.canvas)
     this.collectibles = new CollectiblesController(this.canvas)
     this.last_ts = performance.now()
+    this.start_ts = performance.now()
 }
 
 SwingbyGameState.prototype.init = function() {
@@ -205,6 +206,9 @@ SwingbyGameState.prototype.update = function(new_ts) {
     this.snake.update(this.mouse, dt, this.collectibles)
     this.collectibles.update(this.canvas)
     this.last_ts = new_ts
+    if (this.update_timer()) {
+        // end screen
+    }
     requestAnimationFrame((ts) => this.update(ts))
 }
 
@@ -217,6 +221,14 @@ SwingbyGameState.prototype.draw = function() {
     this.snake.draw(this.ctx, this.bounds)
 
     requestAnimationFrame(() => this.draw())
+}
+
+SwingbyGameState.prototype.update_timer = function() {
+    let seconds_passed = Math.floor((performance.now() - this.start_ts) * 0.001)
+    let remaining = 10 - seconds_passed
+    let as_str = Math.floor(remaining / 60) + ":" + (remaining % 60)
+    document.getElementById("tsn-timer").innerText = as_str
+    return remaining <= 0
 }
 
 // this is some janky menu implementation, but it works
@@ -241,6 +253,7 @@ document.getElementById("tsn-back").onclick = function(event) {
 document.getElementById("tsn-time-attack").onclick = function(event) {
     event.preventDefault()
     document.getElementById("tsn-menu").classList.add("tsn-hidden")
+    document.getElementById("tsn-hud").classList.remove("tsn-hidden")
     var swingby_gamestate = new SwingbyGameState()
     swingby_gamestate.init()
 }
