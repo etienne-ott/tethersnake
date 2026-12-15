@@ -219,7 +219,26 @@ SwingbyGameState.prototype.draw = function() {
     requestAnimationFrame(() => this.draw())
 }
 
+// this is some janky menu implementation, but it works
 document.getElementById("tsn-start-game").onclick = function(event) {
+    event.preventDefault()
+    document.getElementById("tsn-start-game").classList.add("tsn-disabled")
+    document.getElementById("tsn-how-to-play").classList.add("tsn-disabled")
+    document.getElementById("tsn-highscore").classList.add("tsn-disabled")
+    document.getElementById("tsn-time-attack").classList.remove("tsn-disabled")
+    document.getElementById("tsn-back").classList.remove("tsn-disabled")
+}
+
+document.getElementById("tsn-back").onclick = function(event) {
+    event.preventDefault()
+    document.getElementById("tsn-start-game").classList.remove("tsn-disabled")
+    document.getElementById("tsn-how-to-play").classList.remove("tsn-disabled")
+    document.getElementById("tsn-highscore").classList.remove("tsn-disabled")
+    document.getElementById("tsn-time-attack").classList.add("tsn-disabled")
+    document.getElementById("tsn-back").classList.add("tsn-disabled")
+}
+
+document.getElementById("tsn-time-attack").onclick = function(event) {
     event.preventDefault()
     document.getElementById("tsn-menu").classList.add("tsn-hidden")
     var swingby_gamestate = new SwingbyGameState()

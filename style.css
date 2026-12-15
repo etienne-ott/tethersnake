@@ -7,6 +7,10 @@ body {
     visibility: hidden;
 }
 
+.tsn-disabled {
+    display: none;
+}
+
 #tsn-game-container {
     width: 512px;
     height: 512px;
