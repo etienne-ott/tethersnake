@@ -225,6 +225,7 @@ SwingbyGameState.prototype.close = function() {
     document.getElementById("tsn-canvas").classList.add("tsn-hidden")
     document.getElementById("tsn-hud").classList.add("tsn-hidden")
     document.getElementById("tsn-end-screen").classList.remove("tsn-hidden")
+    document.getElementById("tsn-end-screen-back").classList.remove("tsn-disabled")
 }
 
 SwingbyGameState.prototype.draw = function() {
@@ -257,17 +258,28 @@ document.getElementById("tsn-start-game").onclick = function(event) {
     document.getElementById("tsn-how-to-play").classList.add("tsn-disabled")
     document.getElementById("tsn-highscore").classList.add("tsn-disabled")
     document.getElementById("tsn-time-pressure").classList.remove("tsn-disabled")
-    document.getElementById("tsn-back").classList.remove("tsn-disabled")
+    document.querySelectorAll(".tsn-back").forEach(item => {
+        item.classList.remove("tsn-disabled")
+    })
 }
 
-document.getElementById("tsn-back").onclick = function(event) {
-    event.preventDefault()
-    document.getElementById("tsn-start-game").classList.remove("tsn-disabled")
-    document.getElementById("tsn-how-to-play").classList.remove("tsn-disabled")
-    document.getElementById("tsn-highscore").classList.remove("tsn-disabled")
-    document.getElementById("tsn-time-pressure").classList.add("tsn-disabled")
-    document.getElementById("tsn-back").classList.add("tsn-disabled")
-}
+document.querySelectorAll(".tsn-back").forEach(item => {
+    item.onclick = function(event) {
+        event.preventDefault()
+        document.getElementById("tsn-end-screen").classList.add("tsn-hidden")
+        // document.getElementById("tsn-how-to-play-screen").classList.add("tsn-hidden")
+        // document.getElementById("tsn-highscore-screen").classList.add("tsn-hidden")
+        document.getElementById("tsn-menu").classList.remove("tsn-hidden")
+
+        document.getElementById("tsn-start-game").classList.remove("tsn-disabled")
+        document.getElementById("tsn-how-to-play").classList.remove("tsn-disabled")
+        document.getElementById("tsn-highscore").classList.remove("tsn-disabled")
+        document.getElementById("tsn-time-pressure").classList.add("tsn-disabled")
+        document.querySelectorAll(".tsn-back").forEach(item => {
+            item.classList.add("tsn-disabled")
+        })
+    }
+})
 
 document.getElementById("tsn-time-pressure").onclick = function(event) {
     event.preventDefault()
@@ -276,16 +288,4 @@ document.getElementById("tsn-time-pressure").onclick = function(event) {
     document.getElementById("tsn-canvas").classList.remove("tsn-hidden")
     var swingby_gamestate = new SwingbyGameState()
     swingby_gamestate.init()
-}
-
-document.getElementById("tsn-end-screen-to-menu").onclick = function(event) {
-    event.preventDefault()
-    document.getElementById("tsn-end-screen").classList.add("tsn-hidden")
-    document.getElementById("tsn-menu").classList.remove("tsn-hidden")
-
-    document.getElementById("tsn-start-game").classList.remove("tsn-disabled")
-    document.getElementById("tsn-how-to-play").classList.remove("tsn-disabled")
-    document.getElementById("tsn-highscore").classList.remove("tsn-disabled")
-    document.getElementById("tsn-time-pressure").classList.add("tsn-disabled")
-    document.getElementById("tsn-back").classList.add("tsn-disabled")
 }

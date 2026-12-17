@@ -44,16 +44,16 @@ body {
     height: 100%;
 }
 
-#tsn-end-screen ul {
+.tsn-menu-list {
     list-style: none;
     padding: 0;
 }
 
-#tsn-end-screen li {
+.tsn-menu-button {
     cursor: pointer;
 }
 
-#tsn-end-screen li:hover {
+.tsn-menu-button:hover {
     background: #00000034;
 }
 
@@ -63,17 +63,4 @@ body {
     font-size: 2rem;
     width: 100%;
     height: 100%;
-}
-
-#tsn-menu ul {
-    list-style: none;
-    padding: 0;
-}
-
-#tsn-menu li {
-    cursor: pointer;
-}
-
-#tsn-menu li:hover {
-    background: #00000034;
 }

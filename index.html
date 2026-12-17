@@ -10,20 +10,20 @@
     <canvas id="tsn-canvas" class="tsn-hidden" width="512" height="512"></canvas>
     <div id="tsn-menu">
       <h1>Space Snake</h1>
-      <ul>
-        <li id="tsn-start-game">Start game</li>
-        <li id="tsn-time-pressure" class="tsn-disabled">Time pressure</li>
-        <li id="tsn-how-to-play">How to play</li>
-        <li id="tsn-highscore">Highscore</li>
-        <li id="tsn-back" class="tsn-disabled">&blacktriangleleft; Back</li>
+      <ul class="tsn-menu-list">
+        <li class="tsn-menu-button" id="tsn-start-game">Start game</li>
+        <li class="tsn-menu-button tsn-disabled" id="tsn-time-pressure">Time pressure</li>
+        <li class="tsn-menu-button" id="tsn-how-to-play">How to play</li>
+        <li class="tsn-menu-button" id="tsn-highscore">Highscore</li>
+        <li class="tsn-menu-button tsn-disabled tsn-back" id="">&blacktriangleleft; Back</li>
       </ul>
     </div>
     <div id="tsn-end-screen" class="tsn-hidden">
       Game over!<br/>
       Your score: <span id="tsn-end-screen-score"></span>
       <br/><br/>
-      <ul>
-        <li id="tsn-end-screen-to-menu">&blacktriangleleft; To menu</li>
+      <ul class="tsn-menu-list">
+        <li class="tsn-menu-button tsn-back" id="tsn-end-screen-back">&blacktriangleleft; To menu</li>
       </ul>
     </div>
     <div id="tsn-hud" class="tsn-hidden">
