@@ -189,6 +189,7 @@ var SwingbyGameState = function() {
     this.collectibles = new CollectiblesController(this.canvas)
     this.last_ts = performance.now()
     this.start_ts = performance.now()
+    this.game_state = "init"
 }
 
 SwingbyGameState.prototype.init = function() {
@@ -199,20 +200,38 @@ SwingbyGameState.prototype.init = function() {
     // start update and draw loops separately
     this.update(this.last_ts)
     this.draw()
+
+    this.game_state = "running"
 }
 
 SwingbyGameState.prototype.update = function(new_ts) {
+    if(this.game_state == "ended") {
+        return
+    }
+
     let dt = (new_ts - this.last_ts) * 0.001
     this.snake.update(this.mouse, dt, this.collectibles)
     this.collectibles.update(this.canvas)
     this.last_ts = new_ts
     if (this.update_timer()) {
-        // end screen
+        this.close()
     }
     requestAnimationFrame((ts) => this.update(ts))
 }
 
+SwingbyGameState.prototype.close = function() {
+    this.game_state = "ended"
+    document.getElementById("tsn-end-screen-score").innerText = this.snake.length
+    document.getElementById("tsn-canvas").classList.add("tsn-hidden")
+    document.getElementById("tsn-hud").classList.add("tsn-hidden")
+    document.getElementById("tsn-end-screen").classList.remove("tsn-hidden")
+}
+
 SwingbyGameState.prototype.draw = function() {
+    if(this.game_state == "ended") {
+        return
+    }
+
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
 
     this.bounds.draw(this.ctx)
@@ -254,6 +273,19 @@ document.getElementById("tsn-time-attack").onclick = function(event) {
     event.preventDefault()
     document.getElementById("tsn-menu").classList.add("tsn-hidden")
     document.getElementById("tsn-hud").classList.remove("tsn-hidden")
+    document.getElementById("tsn-canvas").classList.remove("tsn-hidden")
     var swingby_gamestate = new SwingbyGameState()
     swingby_gamestate.init()
+}
+
+document.getElementById("tsn-end-screen-to-menu").onclick = function(event) {
+    event.preventDefault()
+    document.getElementById("tsn-end-screen").classList.add("tsn-hidden")
+    document.getElementById("tsn-menu").classList.remove("tsn-hidden")
+
+    document.getElementById("tsn-start-game").classList.remove("tsn-disabled")
+    document.getElementById("tsn-how-to-play").classList.remove("tsn-disabled")
+    document.getElementById("tsn-highscore").classList.remove("tsn-disabled")
+    document.getElementById("tsn-time-attack").classList.add("tsn-disabled")
+    document.getElementById("tsn-back").classList.add("tsn-disabled")
 }

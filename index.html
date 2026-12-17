@@ -7,7 +7,7 @@
 </head>
 <body>
   <div id="tsn-game-container">
-    <canvas id="tsn-canvas" width="512" height="512"></canvas>
+    <canvas id="tsn-canvas" class="tsn-hidden" width="512" height="512"></canvas>
     <div id="tsn-menu">
       <h1>Space Snake</h1>
       <ul>
@@ -16,6 +16,14 @@
         <li id="tsn-how-to-play">How to play</li>
         <li id="tsn-highscore">Highscore</li>
         <li id="tsn-back" class="tsn-disabled">&blacktriangleleft; Back</li>
+      </ul>
+    </div>
+    <div id="tsn-end-screen" class="tsn-hidden">
+      Game over!<br/>
+      Your score: <span id="tsn-end-screen-score"></span>
+      <br/><br/>
+      <ul>
+        <li id="tsn-end-screen-to-menu">&blacktriangleleft; To menu</li>
       </ul>
     </div>
     <div id="tsn-hud" class="tsn-hidden">

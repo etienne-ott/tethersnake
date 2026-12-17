@@ -36,6 +36,27 @@ body {
     padding-left: 425px;
 }
 
+#tsn-end-screen {
+    position: absolute;
+    text-align: center;
+    font-size: 2rem;
+    width: 100%;
+    height: 100%;
+}
+
+#tsn-end-screen ul {
+    list-style: none;
+    padding: 0;
+}
+
+#tsn-end-screen li {
+    cursor: pointer;
+}
+
+#tsn-end-screen li:hover {
+    background: #00000034;
+}
+
 #tsn-menu {
     position: absolute;
     text-align: center;
